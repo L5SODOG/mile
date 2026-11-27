@@ -1,0 +1,19 @@
+name: Build app with docker image
+
+on:
+    push:
+      branches: [main]
+    pull_request:
+      branches: [main]
+
+permissions:
+      contents: read
+
+jobs:
+        build:
+          runs-on: ubuntu-latest
+          steps:
+            - name: Check out repository
+              uses: actions/checkout@v4
+            - name: now build docker image
+              run: docker build --tag devopsfridayactivity:ci .
